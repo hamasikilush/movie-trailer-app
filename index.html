@@ -434,5 +434,73 @@ let days=Math.floor(d/864e5),h=Math.floor(d/36e5)%24,m=Math.floor(d/6e4)%60,s=Ma
 document.getElementById('tvCount').innerText=`${days}d : ${h}h : ${m}m : ${s}s`;
 },1000);
 })();
+</script><script>
+setTimeout(()=>{
+document.querySelectorAll('#tvSearch').forEach(e=>e.parentElement.remove());
+document.querySelectorAll('h1,h2,h3,section,div').forEach(e=>{
+if(/Latest Release|Most Anticipated/i.test(e.innerText||'')&&e.children.length<8)e.style.display='none';
+});
+let vids=[...document.querySelectorAll('iframe')].map(f=>{
+let id=(f.src.match(/embed\/([^?&]+)/)||[])[1];
+let card=f.parentElement;
+let title=(card.querySelector('h3,h2')||{}).innerText||'Trailer';
+return{id,title};
+}).filter(v=>v.id);
+
+let top=document.createElement('div');
+top.style.cssText='margin:150px 12px 0;font-family:Arial';
+top.innerHTML=`
+<input id="tvSearch2" placeholder="🔍 Search trailers, anime, movies..." style="width:100%;padding:16px;border-radius:30px;border:1px solid #555;background:#111;color:#fff;font-size:16px;box-sizing:border-box">
+<div style="display:flex;gap:8px;overflow:auto;margin:14px 0">
+${['All','Clips','Anime','Action','Horror','Comedy','Sci-Fi'].map((c,i)=>`<button class="tvCat2" data-c="${c}" style="padding:10px 20px;border-radius:25px;border:1px solid #f5c518;background:${i==0?'#f5c518':'#000'};color:${i==0?'#000':'#fff'};font-weight:bold;white-space:nowrap">${c}</button>`).join('')}
+</div>
+<div id="tvSpotBox" style="border:2px solid #f5c518;border-radius:22px;overflow:hidden;background-size:cover;background-position:center;min-height:300px;display:flex;align-items:flex-end;transition:opacity .5s">
+<div style="background:linear-gradient(transparent,rgba(0,0,0,.92));width:100%;padding:70px 18px 18px">
+<div style="color:#f5c518;font-weight:bold;letter-spacing:2px">★ SPOTLIGHT</div>
+<h1 id="tvSpotTitle" style="color:#fff;margin:8px 0;font-size:32px;line-height:1.1">Loading...</h1>
+<p style="color:#eee;margin:0 0 14px">Official trailer • Watch now</p>
+<button id="tvWatch" style="background:#f5c518;color:#000;border:0;padding:13px 24px;border-radius:25px;font-weight:bold;font-size:16px">▶ Watch Trailer</button>
+</div></div>
+<div style="border:1px solid #f5c518;border-radius:22px;padding:20px;text-align:center;margin-top:14px;background:#0a0800">
+<div style="color:#f5c518;font-weight:bold;letter-spacing:2px">⏳ COUNTDOWN TO NEXT DROP</div>
+<h2 style="color:#fff;margin:12px 0">Avengers: Secret Wars</h2>
+<div id="tvCount2" style="color:#f5c518;font-size:34px;font-weight:bold">--</div>
+<p style="color:#aaa">17 December 2027</p>
+</div>`;
+let header=document.querySelector('header');
+header?header.after(top):document.body.prepend(top);
+
+let i=0,box=document.getElementById('tvSpotBox');
+function showSpot(){
+if(!vids.length)return;
+let v=vids[i%vids.length];
+box.style.backgroundImage=`url(https://img.youtube.com/vi/${v.id}/hqdefault.jpg)`;
+document.getElementById('tvSpotTitle').innerText=v.title;
+document.getElementById('tvWatch').onclick=()=>window.open('https://www.youtube.com/watch?v='+v.id);
+i++;
+}
+showSpot();
+setInterval(()=>{box.style.opacity=.3;setTimeout(()=>{showSpot();box.style.opacity=1},500)},8000);
+
+document.getElementById('tvSearch2').oninput=e=>{
+let q=e.target.value.toLowerCase();
+document.querySelectorAll('iframe').forEach(f=>{
+f.parentElement.style.display=f.parentElement.innerText.toLowerCase().includes(q)?'':'none';
+});};
+document.querySelectorAll('.tvCat2').forEach(b=>b.onclick=()=>{
+document.querySelectorAll('.tvCat2').forEach(x=>{x.style.background='#000';x.style.color='#fff'});
+b.style.background='#f5c518';b.style.color='#000';
+let c=b.dataset.c.toLowerCase();
+document.querySelectorAll('iframe').forEach(f=>{
+f.parentElement.style.display=(c=='all'||f.parentElement.innerText.toLowerCase().includes(c))?'':'none';
+});});
+
+let target=new Date('2027-12-17T00:00:00');
+setInterval(()=>{
+let d=target-new Date();
+document.getElementById('tvCount2').innerText=
+Math.floor(d/864e5)+'d : '+(Math.floor(d/36e5)%24)+'h : '+(Math.floor(d/6e4)%60)+'m : '+(Math.floor(d/1e3)%60)+'s';
+},1000);
+},800);
 </script></body>
 </html>
