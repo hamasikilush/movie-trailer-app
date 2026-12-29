@@ -4,32 +4,77 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>TrailersVerseHub</title>
 <style>
-body{background:#111;color:white;font-family:Arial;margin:0;padding:20px}
-h1{color:#e50914;text-align:center}
-p{text-align:center;color:#ccc}
-input{width:100%;padding:14px;border-radius:10px;border:none;font-size:16px;box-sizing:border-box}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:20px}
-.card{background:#222;padding:18px;border-radius:14px;text-align:center}
-.icon{font-size:44px}
-button{background:#e50914;color:white;border:none;padding:11px 14px;border-radius:9px;font-weight:bold}
+*{box-sizing:border-box;font-family:Arial}
+body{background:#000;color:#fff;margin:0}
+header{position:fixed;top:0;width:100%;display:flex;align-items:center;gap:10px;padding:12px;background:rgba(0,0,0,.85);border-bottom:2px solid gold;z-index:9}
+header img{width:46px;height:46px;border-radius:50%;border:2px solid gold}
+header b{color:gold;font-size:21px}
+.hero{min-height:82vh;background-size:cover;background-position:center;display:flex;flex-direction:column;justify-content:center;padding:90px 20px 30px;text-align:center;transition:1s}
+.hero h1{color:gold;font-size:42px;text-shadow:2px 2px 8px #000;margin:8px}
+.hero p{text-shadow:2px 2px 8px #000}
+#timer{color:gold;font-size:28px;font-weight:bold;background:rgba(0,0,0,.7);border:1px solid gold;border-radius:14px;padding:14px;margin:16px auto;max-width:420px}
+section{padding:20px}
+input{width:100%;padding:14px;border-radius:10px;border:1px solid gold;background:#111;color:#fff;font-size:16px}
+.filters{text-align:center;margin:16px}
+.filters button{background:#111;color:gold;border:1px solid gold;padding:11px 16px;border-radius:20px;margin:4px;font-weight:bold}
+.grid{display:grid;grid-template-columns:1fr;gap:16px}
+.card{background:#111;border:1px solid #554400;border-radius:14px;overflow:hidden}
+.card iframe{width:100%;height:210px;border:none}
+.card h3{padding:12px;margin:0;color:#ffe27a}
+footer{text-align:center;color:#aaa;padding:24px}
 </style>
 </head>
 <body>
-<h1>TrailersVerseHub</h1>
-<p>Watch official movie trailers</p>
-<input id="search" placeholder="Search trailers..." onkeyup="findMovie()">
-<div class="grid" id="movies"></div>
+<header>
+<img src="https://api.dicebear.com/7.x/bottts-neutral/svg?seed=TrailersVerseHub">
+<b>TrailersVerseHub</b>
+</header>
+<div class="hero" id="hero">
+<h1>Latest Trailers</h1>
+<p>Official movie and anime trailers, free and legal.</p>
+<div>Next big premiere countdown</div>
+<div id="timer">Loading...</div>
+</div>
+<section>
+<input id="search" placeholder="Search trailers..." onkeyup="searchMovie()">
+<div class="filters">
+<button onclick="filterType('all')">All</button>
+<button onclick="filterType('movie')">Movies</button>
+<button onclick="filterType('anime')">Anime</button>
+</div>
+<h2 style="color:gold">🔥 Trending Trailers</h2>
+<div class="grid" id="grid"></div>
+</section>
+<footer>TrailersVerseHub © 2026</footer>
 <script>
-const movies=["Dune Part Two","Oppenheimer","John Wick 4","Avatar The Way of Water","Black Panther Wakanda Forever","Spider-Man Across the Spider-Verse"];
-const box=document.getElementById("movies");
+const bgs=["https://picsum.photos/seed/movie1/1000/700","https://picsum.photos/seed/anime1/1000/700","https://picsum.photos/seed/movie2/1000/700","https://picsum.photos/seed/movie3/1000/700"];
+let i=0;
+function bg(){document.getElementById("hero").style.backgroundImage=`linear-gradient(rgba(0,0,0,.55),rgba(0,0,0,.75)),url(${bgs[i]})`;i=(i+1)%bgs.length}
+bg();setInterval(bg,4000);
+const target=new Date("2027-01-01T00:00:00");
+setInterval(()=>{
+let d=target-new Date();
+let days=Math.floor(d/86400000),h=Math.floor(d/3600000)%24,m=Math.floor(d/60000)%60,s=Math.floor(d/1000)%60;
+document.getElementById("timer").textContent=`${days}d ${h}h ${m}m ${s}s`;
+},1000);
+const trailers=[
+{title:"Dune Part Two",type:"movie",id:"Way9Dexny3w"},
+{title:"Deadpool and Wolverine",type:"movie",id:"73_1biulkYk"},
+{title:"Inside Out 2",type:"movie",id:"LEjhY15eCx0"},
+{title:"Kung Fu Panda 4",type:"movie",id:"_inKs4eeHiI"},
+{title:"Demon Slayer",type:"anime",id:"VQGCKyvzIM4"},
+{title:"One Piece",type:"anime",id:"Ades3pQbeh8"}
+];
+let current="all";
 function show(list){
-box.innerHTML=list.map(m=>`<div class="card"><div class="icon">🎬</div><h3>${m}</h3><a href="https://www.youtube.com/results?search_query=${encodeURIComponent(m+" official trailer")}" target="_blank"><button>▶ Watch Trailer</button></a></div>`).join("");
+document.getElementById("grid").innerHTML=list.map(t=>`<div class="card"><iframe src="https://www.youtube.com/embed/${t.id}" allowfullscreen></iframe><h3>${t.title}</h3></div>`).join("");
 }
-function findMovie(){
+function filterType(type){current=type;show(type==="all"?trailers:trailers.filter(t=>t.type===type))}
+function searchMovie(){
 const q=document.getElementById("search").value.toLowerCase();
-show(movies.filter(m=>m.toLowerCase().includes(q)));
+show(trailers.filter(t=>(current==="all"||t.type===current)&&t.title.toLowerCase().includes(q)));
 }
-show(movies);
+show(trailers);
 </script>
 </body>
 </html>
