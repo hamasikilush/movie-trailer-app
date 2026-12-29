@@ -84,16 +84,19 @@ b.onclick=()=>{cat=c;document.querySelectorAll('.cats button').forEach(x=>x.clas
 cats.appendChild(b);
 });
 function show(){
-let q=document.getElementById('q').value.toLowerCase();
-let list=trailers.filter(t=>(cat=="All"||t[1]==cat)&&t[0].toLowerCase().includes(q));
-document.getElementById('grid').innerHTML=list.map(t=>
-`<div class="card" onclick="window.open('https://www.youtube.com/watch?v=${t[2]}','_blank')">
-<img src="https://i.ytimg.com/vi/${t[2]}/hqdefault.jpg">
-<h3>${t[0]}</h3><p>${t[1]} Trailer · Official YouTube</p></div>`).join('');
+let q=document.getElementById('q').value;
+let list=trailers.filter(t=>(cat=="All"||t[1]==cat)&&t[0].toLowerCase().includes(q.toLowerCase()));
+document.getElementById('grid').innerHTML=list.map(t=>`<div class="card" onclick="window.open('https://www.youtube.com/watch?v=${t[2]}','_blank')"><img src="https://i.ytimg.com/vi/${t[2]}/hqdefault.jpg"><h3>${t[0]}</h3><p>${t[1]} Trailer · Official YouTube</p><button onclick="event.stopPropagation();shareTrailer('${t[0].replace(/'/g,'')}','${t[2]}')" style="margin:10px;background:#e50914;color:#fff;border:0;padding:9px 18px;border-radius:18px">↗ Share</button></div>`).join('');
 }
+function shareTrailer(title,vid){
+let isMe=(localStorage.getItem('tvUser')||'').toLowerCase().trim()=='lushomo hamasiki';
+let text=isMe?title+'\nhttps://www.youtube.com/watch?v='+vid+'\n\nMore videos in TrailerVerseHub':title+'\nWatch on TrailerVerseHub by Lushomo Hamasiki 🇿🇲\n'+location.href;
+if(navigator.share)navigator.share({title:title,text:text});else alert(text);
+  }
+
 document.getElementById('q').oninput=show;show();
 let heroIndex=0;
-function changeHero(){
+
 if(!trailers.length)return;
 let t=trailers[heroIndex%trailers.length];heroIndex++;
 document.getElementById('hero').style.backgroundImage=
