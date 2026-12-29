@@ -512,14 +512,7 @@ document.querySelectorAll('.tvCat,.tvCat2').forEach((e,i,all)=>{
 if([...all].slice(0,i).some(x=>x.innerText==e.innerText))e.remove();
 });
 
-document.querySelectorAll('section,div').forEach(e=>{
-let t=(e.innerText||'').trim();
-if(t.startsWith('Latest Trailers')&&t.includes('Watch Featured Trailer'))e.remove();
-if(t.includes('Avengers: Doomsday')&&t.includes('vs')&&t.includes('Sort: Featured'))e.remove();
-});
-document.querySelectorAll('input').forEach(e=>{
-if(e.placeholder=='Search trailers...'&&e.parentElement)e.parentElement.remove();
-});
+
 
 let style=document.createElement('style');
 style.innerHTML=`
@@ -558,5 +551,42 @@ c.style.cssText='text-align:center;padding:22px 12px 90px;color:#fff;font-family
 document.body.appendChild(c);
 }
 },1200);
+</script><script>
+setTimeout(()=>{
+document.querySelectorAll('h1,h2,h3,div,section').forEach(e=>{
+let t=(e.innerText||'').trim();
+if(t=='🌟 Spotlight'||t=='⭐ Spotlight'||t=='Spotlight'){
+let box=e.closest('section')||e.parentElement;
+if(box&&!box.querySelector('#tvSpot'))box.remove();
+}
+if(t.includes('Trailer VS')&&t.includes('Which trailer wins?')&&t.length<120){
+e.remove();
+}
+});
+},800);
+
+(function(){
+let spot=document.getElementById('tvSpot');
+if(!spot)return;
+let box=spot.parentElement;
+let vids=[...document.querySelectorAll('iframe')].map(f=>{
+let id=(f.src.match(/embed\/([^?&]+)/)||[])[1];
+let title=(f.parentElement.querySelector('h3,h2')||{}).innerText||'Trailer';
+return{id,title};
+}).filter(v=>v.id);
+if(!vids.length)return;
+vids.forEach(v=>{let im=new Image();im.src=`https://img.youtube.com/vi/${v.id}/mqdefault.jpg`;});
+box.style.cssText+=';min-height:300px;background-size:cover;background-position:center;display:flex;flex-direction:column;justify-content:flex-end;border:2px solid #f5c518!important';
+let i=0;
+function show(){
+let v=vids[i%vids.length];
+box.style.backgroundImage=`linear-gradient(rgba(0,0,0,.15),rgba(0,0,0,.9)),url(https://img.youtube.com/vi/${v.id}/mqdefault.jpg)`;
+spot.innerText=v.title;
+i++;
+}
+show();
+clearInterval(window.tvSpotTimer);
+window.tvSpotTimer=setInterval(show,8000);
+})();
 </script></body>
 </html>
