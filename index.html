@@ -95,7 +95,7 @@ if(navigator.share)navigator.share({title:title,text:text});else alert(text);
   }
 
 document.getElementById('q').oninput=show;show();
-let heroIndex=0;
+let heroIndex=0; 
 function changeHero(){
 if(!trailers.length)return;
 let t=trailers[heroIndex%trailers.length];heroIndex++;
