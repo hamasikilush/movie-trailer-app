@@ -4,12 +4,32 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>TrailersVerseHub</title>
 <style>
-body{background:#111;color:white;font-family:Arial;text-align:center;padding:40px}
-h1{color:#e50914}
+body{background:#111;color:white;font-family:Arial;margin:0;padding:20px}
+h1{color:#e50914;text-align:center}
+p{text-align:center;color:#ccc}
+input{width:100%;padding:14px;border-radius:10px;border:none;font-size:16px;box-sizing:border-box}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:20px}
+.card{background:#222;padding:18px;border-radius:14px;text-align:center}
+.icon{font-size:44px}
+button{background:#e50914;color:white;border:none;padding:11px 14px;border-radius:9px;font-weight:bold}
 </style>
 </head>
 <body>
 <h1>TrailersVerseHub</h1>
-<p>Coming soon</p>
+<p>Watch official movie trailers</p>
+<input id="search" placeholder="Search trailers..." onkeyup="findMovie()">
+<div class="grid" id="movies"></div>
+<script>
+const movies=["Dune Part Two","Oppenheimer","John Wick 4","Avatar The Way of Water","Black Panther Wakanda Forever","Spider-Man Across the Spider-Verse"];
+const box=document.getElementById("movies");
+function show(list){
+box.innerHTML=list.map(m=>`<div class="card"><div class="icon">🎬</div><h3>${m}</h3><a href="https://www.youtube.com/results?search_query=${encodeURIComponent(m+" official trailer")}" target="_blank"><button>▶ Watch Trailer</button></a></div>`).join("");
+}
+function findMovie(){
+const q=document.getElementById("search").value.toLowerCase();
+show(movies.filter(m=>m.toLowerCase().includes(q)));
+}
+show(movies);
+</script>
 </body>
 </html>
