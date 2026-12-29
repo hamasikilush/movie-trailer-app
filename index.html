@@ -192,6 +192,8 @@ window.addEventListener("scroll", () => {
     loadMoreMovies();
   }
 });
+</script><script>
+(async()=>{let d=document.createElement('div');d.style='position:fixed;bottom:10px;left:10px;background:#000;color:#0f0;z-index:9999;padding:10px;font-size:14px';document.body.appendChild(d);let g=document.getElementById('grid');d.textContent='grid:'+!!g+' cards:'+(g?g.children.length:0);try{let r=await fetch('https://api.themoviedb.org/3/movie/popular?api_key='+API_KEY+'&page=2');d.textContent+=' fetch:'+r.status;let j=await r.json();d.textContent+=' results:'+(j.results?j.results.length:j.status_message)}catch(e){d.textContent+=' ERR:'+e.message}})();
 </script>
 </body>
 </html>
