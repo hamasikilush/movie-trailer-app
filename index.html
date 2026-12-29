@@ -90,7 +90,33 @@ footer a{color:gold}
 <div id="timer">Loading...</div>
 <button class="goldBtn" onclick="play('Way9Dexny3w')">▶ Watch Featured Trailer</button>
 </div>
-<section id="trailers">
+<section style="padding:20px 16px;text-align:center">
+<h2>🔥 Most Anticipated</h2>
+<p style="color:#ccc">This one or that one? Which are you waiting for?</p>
+<div style="display:grid;grid-template-columns:1fr 50px 1fr;gap:8px;align-items:stretch;margin-top:14px">
+<div onclick="vsVote(0)" style="background:#111;border:1px solid gold;border-radius:16px;padding:16px;cursor:pointer">
+<div style="color:gold;font-size:12px;letter-spacing:2px;font-weight:bold">MOVIE</div>
+<div style="font-size:42px;margin:14px 0">🦸</div>
+<b>Avengers: Doomsday</b>
+<p style="color:#aaa;font-size:13px">Coming soon<br><span id="vsDays0"></span></p>
+</div>
+<div style="display:grid;place-items:center"><span style="background:gold;color:#000;width:48px;height:48px;border-radius:50%;display:grid;place-items:center;font-weight:bold">VS</span></div>
+<div onclick="vsVote(1)" style="background:#111;border:1px solid #e33;border-radius:16px;padding:16px;cursor:pointer">
+<div style="color:#ff6666;font-size:12px;letter-spacing:2px;font-weight:bold">ANIME</div>
+<div style="font-size:42px;margin:14px 0">⚔️</div>
+<b>Demon Slayer: Infinity Castle</b>
+<p style="color:#aaa;font-size:13px">Coming soon<br><span id="vsDays1"></span></p>
+</div>
+</div>
+<div style="height:12px;background:#e33;border-radius:20px;overflow:hidden;margin-top:14px"><div id="vsFill" style="height:100%;background:gold;width:50%"></div></div>
+<p id="vsText" style="color:#ccc">Tap one side to vote</p>
+</section>
+<script>
+let vsVotes=JSON.parse(localStorage.getItem("tvhVs")||"[0,0]");
+function vsShow(){let t=vsVotes[0]+vsVotes[1];if(!t)return;let p=Math.round(vsVotes[0]/t*100);document.getElementById("vsFill").style.width=p+"%";document.getElementById("vsText").textContent="Avengers: Doomsday "+p+"% vs "+(100-p)+"% Demon Slayer"}
+function vsVote(i){vsVotes[i]++;localStorage.setItem("tvhVs",JSON.stringify(vsVotes));vsShow()}
+vsShow();
+</script><section id="trailers">
 <input id="search" placeholder="Search trailers..." onkeyup="render()">
 <button class="small" onclick="document.getElementById('search').value='';render()">Clear Search</button>
 <select id="sortBox" onchange="render()">
