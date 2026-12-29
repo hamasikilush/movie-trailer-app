@@ -375,5 +375,64 @@ else{window.open('https://wa.me/?text='+encodeURIComponent(data.text+' '+data.ur
 card.appendChild(b);
 });
 },1500);
+</script><script>
+(function(){
+let top=document.createElement('div');
+top.innerHTML=`
+<div style="margin:76px 12px 0">
+<input id="tvSearch" placeholder="🔍 Search movies, anime, trailers..." style="width:100%;padding:14px;border-radius:30px;border:1px solid #333;background:#111;color:#fff;font-size:16px">
+<div style="display:flex;gap:8px;overflow:auto;margin:12px 0">
+${['All','Clips','Anime','Action','Horror','Comedy','Sci-Fi'].map(c=>`<button class="tvCat" data-c="${c}" style="padding:9px 16px;border-radius:20px;border:1px solid #444;background:${c=='All'?'#e50914':'#111'};color:#fff;white-space:nowrap">${c}</button>`).join('')}
+</div>
+<div style="background:linear-gradient(135deg,#1a1a1a,#000);border:1px solid #f5c518;border-radius:18px;padding:18px;text-align:center">
+<div style="color:#f5c518;font-weight:bold;letter-spacing:2px">⭐ SPOTLIGHT</div>
+<h2 id="tvSpot" style="margin:10px 0;transition:opacity .5s">Loading trailer...</h2>
+<button onclick="document.querySelector('iframe')?.scrollIntoView({behavior:'smooth'})" style="background:#e50914;color:#fff;border:0;padding:12px 22px;border-radius:25px;font-weight:bold">▶ Watch Trailer</button>
+</div>
+<div style="background:#111;border-radius:18px;padding:16px;text-align:center;margin-top:12px">
+<div style="color:#f5c518;font-weight:bold">⏳ NEXT BIG RELEASE COUNTDOWN</div>
+<h2 id="tvCount" style="margin-top:8px">--</h2>
+</div></div>`;
+let header=document.querySelector('header');
+header?header.after(top):document.body.prepend(top);
+
+let titles=[...document.querySelectorAll('h3')].map(x=>x.innerText).filter(Boolean);
+let spot=document.getElementById('tvSpot');
+let i=0;
+if(titles.length){
+spot.innerText=titles[0];
+setInterval(()=>{
+spot.style.opacity=0;
+setTimeout(()=>{
+i=(i+1)%titles.length;
+spot.innerText=titles[i];
+spot.style.opacity=1;
+},500);
+},8000);
+}
+
+document.getElementById('tvSearch').oninput=e=>{
+let q=e.target.value.toLowerCase();
+document.querySelectorAll('iframe').forEach(f=>{
+let card=f.parentElement;
+card.style.display=card.innerText.toLowerCase().includes(q)?'':'none';
+});};
+
+document.querySelectorAll('.tvCat').forEach(b=>b.onclick=()=>{
+document.querySelectorAll('.tvCat').forEach(x=>x.style.background='#111');
+b.style.background='#e50914';
+let c=b.dataset.c.toLowerCase();
+document.querySelectorAll('iframe').forEach(f=>{
+let card=f.parentElement;
+card.style.display=(c=='all'||card.innerText.toLowerCase().includes(c))?'':'none';
+});});
+
+let target=new Date('2027-01-29T00:00:00');
+setInterval(()=>{
+let d=target-new Date();
+let days=Math.floor(d/864e5),h=Math.floor(d/36e5)%24,m=Math.floor(d/6e4)%60,s=Math.floor(d/1e3)%60;
+document.getElementById('tvCount').innerText=`${days}d : ${h}h : ${m}m : ${s}s`;
+},1000);
+})();
 </script></body>
 </html>
