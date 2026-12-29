@@ -588,5 +588,47 @@ show();
 clearInterval(window.tvSpotTimer);
 window.tvSpotTimer=setInterval(show,8000);
 })();
+</script><script>
+setTimeout(()=>{
+document.querySelectorAll('h1,h2,h3,div,section').forEach(e=>{
+let t=(e.innerText||'').trim();
+if(t=='🌟 Spotlight'||t=='⭐ Spotlight'||t=='Spotlight'){
+let box=e.closest('section')||e.parentElement;
+if(box&&!box.querySelector('#tvSpot'))box.remove();
+}
+if(t.includes('Trailer VS')&&t.includes('Which trailer wins?')&&t.length<120)e.remove();
+if((t.includes('SPOTLIGHT')&&t.includes('Watch Trailer')&&t.length<140)||
+(t.includes('COUNTDOWN TO NEXT DROP')&&t.length<180)){
+e.style.cssText+=';width:calc(100% - 28px)!important;max-width:none!important;margin-left:auto!important;margin-right:auto!important;box-sizing:border-box!important';
+if(e.parentElement)e.parentElement.style.cssText+=';padding-left:0!important;padding-right:0!important;width:100%!important;box-sizing:border-box!important';
+}
+});
+
+if(document.getElementById('tvExactTop'))return;
+let frames=[...document.querySelectorAll('iframe')];
+let f=frames.find(x=>(x.parentElement.innerText||'').includes('Doomsday'))||frames[0];
+let vid=f?((f.src.match(/embed\/([^?&]+)/)||[])[1]||''):'';
+let top=document.createElement('div');
+top.id='tvExactTop';
+top.style.cssText='background:#0a0700;color:#fff;font-family:Arial;padding:14px 14px 6px;width:100%;box-sizing:border-box';
+top.innerHTML=`
+<div style="display:flex;align-items:center;gap:12px">
+<div style="width:58px;height:58px;border:2px solid #f5c518;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#f5c518;font-size:26px;font-weight:bold;background:#1a1400">L</div>
+<div style="flex:1"><div style="font-size:30px;font-weight:900">Trailer<span style="color:#f5c518">Verse</span></div>
+<div style="color:#f5c518;letter-spacing:2px;font-size:11px">EVERY TRAILER. ONE UNIVERSE.</div></div>
+<div style="border:2px solid #f5c518;border-radius:30px;padding:10px 14px">🔔</div>
+<div style="border:2px solid #f5c518;border-radius:30px;padding:10px 14px;font-weight:bold">Sign in</div></div>
+<input placeholder="🔍 Search trailers, anime, movies..." style="width:100%;box-sizing:border-box;margin:18px 0 14px;padding:16px;border-radius:30px;border:1px solid #555;background:#1c1c1c;color:#fff;font-size:16px">
+<div style="display:flex;gap:10px;overflow-x:auto;padding-bottom:14px">
+${['All','Clips','Anime','Action','Horror'].map((c,i)=>`<button style="padding:11px 22px;border-radius:30px;border:1px solid #f5c518;font-weight:bold;background:${i==0?'#f5c518':'#111'};color:${i==0?'#000':'#fff'}">${c}</button>`).join('')}
+</div>
+<div style="width:100%;box-sizing:border-box;border:2px solid #f5c518;border-radius:22px;overflow:hidden;background:linear-gradient(rgba(0,0,0,.1),rgba(0,0,0,.85)),url(https://img.youtube.com/vi/${vid}/hqdefault.jpg);background-size:cover;background-position:center;padding:90px 22px 24px">
+<div style="color:#f5c518;letter-spacing:3px;font-weight:bold">★ SPOTLIGHT</div>
+<div style="font-size:38px;font-weight:900;line-height:1.1;margin:8px 0">Avengers: Doomsday</div>
+<div style="font-size:18px;margin-bottom:18px">Official final trailer • In cinemas now</div>
+<button onclick="window.open('https://www.youtube.com/watch?v=${vid}','_blank')" style="background:#f5c518;color:#000;border:0;padding:15px 28px;border-radius:30px;font-size:17px;font-weight:bold">▶ Watch Trailer</button>
+</div>`;
+document.body.prepend(top);
+},600);
 </script></body>
 </html>
