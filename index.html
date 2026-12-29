@@ -1,80 +1,266 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
+<meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="TrailersVerseHub - Official movie, anime and series trailers">
+<meta name="author" content="Lushomo Hamasiki">
+<meta name="theme-color" content="#000000">
 <title>TrailersVerseHub</title>
+<link rel="icon" href="data:image/svg+xml,[STRIPPED]">
+<link rel="preconnect" href="https://www.youtube.com">
+<link rel="preconnect" href="https://i.ytimg.com">
+<link rel="preconnect" href="https://images.unsplash.com">
 <style>
 *{box-sizing:border-box;font-family:Arial}
+html{scroll-behavior:smooth}
 body{background:#000;color:#fff;margin:0}
-header{position:fixed;top:0;width:100%;display:flex;align-items:center;gap:10px;padding:12px;background:rgba(0,0,0,.85);border-bottom:2px solid gold;z-index:9}
-header img{width:46px;height:46px;border-radius:50%;border:2px solid gold}
-header b{color:gold;font-size:21px}
-.hero{min-height:82vh;background-size:cover;background-position:center;display:flex;flex-direction:column;justify-content:center;padding:90px 20px 30px;text-align:center;transition:1s}
-.hero h1{color:gold;font-size:42px;text-shadow:2px 2px 8px #000;margin:8px}
-.hero p{text-shadow:2px 2px 8px #000}
-#timer{color:gold;font-size:28px;font-weight:bold;background:rgba(0,0,0,.7);border:1px solid gold;border-radius:14px;padding:14px;margin:16px auto;max-width:420px}
-section{padding:20px}
-input{width:100%;padding:14px;border-radius:10px;border:1px solid gold;background:#111;color:#fff;font-size:16px}
+header{position:fixed;top:0;width:100%;display:flex;align-items:center;gap:10px;padding:12px;background:rgba(0,0,0,.92);border-bottom:2px solid gold;z-index:9}
+.logo{width:46px;height:46px;min-width:46px;border-radius:50%;border:2px solid gold;background:#111;color:gold;display:flex;align-items:center;justify-content:center;font-weight:bold}
+header b{color:gold;font-size:20px}
+header span{margin-left:auto;color:#ffe27a;font-size:13px}
+@media(max-width:560px){header span{display:none}}
+.hero{min-height:88vh;background:#111;background-size:cover;background-position:center;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:105px 20px 35px;text-align:center}
+.hero h1{color:gold;font-size:44px;text-shadow:2px 2px 8px #000;margin:8px}
+.hero p{text-shadow:2px 2px 8px #000;font-size:17px}
+#timer{color:gold;font-size:28px;font-weight:bold;background:rgba(0,0,0,.78);border:1px solid gold;border-radius:14px;padding:14px;margin:16px auto;max-width:430px;width:100%}
+.goldBtn{background:gold;color:#000;border:none;padding:13px 20px;border-radius:10px;font-weight:bold;font-size:16px}
+.goldBtn:disabled{background:#555;color:#bbb}
+section{padding:20px;max-width:1100px;margin:auto}
+input,select,textarea{width:100%;padding:14px;border-radius:10px;border:1px solid gold;background:#111;color:#fff;font-size:16px;margin:6px 0}
 .filters{text-align:center;margin:16px}
-.filters button{background:#111;color:gold;border:1px solid gold;padding:11px 16px;border-radius:20px;margin:4px;font-weight:bold}
-.grid{display:grid;grid-template-columns:1fr;gap:16px}
-.card{background:#111;border:1px solid #554400;border-radius:14px;overflow:hidden}
-.card iframe{width:100%;height:210px;border:none}
-.card h3{padding:12px;margin:0;color:#ffe27a}
-footer{text-align:center;color:#aaa;padding:24px}
+.filters button{background:#111;color:gold;border:1px solid gold;padding:11px 15px;border-radius:20px;margin:4px;font-weight:bold}
+.filters button.active{background:gold;color:#000}
+h2{color:gold}
+#count{color:#ccc}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:18px}
+.card{background:linear-gradient(180deg,#181818,#0d0d0d);border:1px solid #554400;border-radius:18px;overflow:hidden;box-shadow:0 8px 24px rgba(0,0,0,.55)}
+.poster{position:relative}
+.poster img{width:100%;height:190px;object-fit:cover;display:block;background:#222}
+.poster:after{content:"";position:absolute;inset:auto 0 0;height:70px;background:linear-gradient(transparent,rgba(0,0,0,.92))}
+.badge{position:absolute;top:10px;left:10px;z-index:2;background:gold;color:#000;font-weight:bold;padding:6px 9px;border-radius:20px;font-size:13px}
+.score{position:absolute;top:10px;right:10px;z-index:2;background:rgba(0,0,0,.82);color:gold;border:1px solid gold;font-weight:bold;padding:6px 9px;border-radius:20px;font-size:13px}
+.cardBody{padding:14px}
+.card h3{margin:0 0 7px;color:#ffe27a;font-size:20px}
+.meta{color:#ddd;font-size:13px;margin:4px 0}
+.genre{color:gold;font-size:13px;font-weight:bold;margin:6px 0}
+.desc{color:#bbb;font-size:14px;line-height:1.45;min-height:42px}
+.play{background:gold;color:#000;border:none;padding:11px 14px;border-radius:9px;font-weight:bold;margin-top:8px}
+.small{background:#222;color:gold;border:1px solid gold;padding:10px 12px;border-radius:9px;margin:8px 0 0 5px}
+.soon{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.soon div,.box{background:#111;border:1px solid #554400;border-radius:12px;padding:16px}
+.soon b{color:gold}
+footer{text-align:center;color:#aaa;padding:28px;border-top:1px solid #554400}
+footer a{color:gold}
+.modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.94);z-index:20;padding:70px 14px}
+.modal iframe{width:100%;height:68vh;border:2px solid gold;border-radius:12px;background:#000}
+.close{position:absolute;top:16px;right:16px;background:gold;border:none;padding:11px 16px;border-radius:9px;font-weight:bold}
+#topBtn{position:fixed;right:16px;bottom:16px;background:gold;color:#000;border:none;width:48px;height:48px;border-radius:50%;font-size:20px;font-weight:bold;z-index:10}
+.ratePopup,.adminPopup{display:none;position:fixed;inset:0;background:rgba(0,0,0,.78);z-index:30;align-items:flex-end;justify-content:center}
+.rateSheet,.adminSheet{background:#171717;width:100%;max-width:560px;max-height:92vh;overflow:auto;border-radius:24px 24px 0 0;border-top:2px solid gold;padding:24px;text-align:center;animation:up .35s}
+@keyframes up{from{transform:translateY(100%)}to{transform:translateY(0)}}
+.rateSheet .logo{margin:auto;width:64px;height:64px;font-size:20px}
+.rateStars button{background:none;border:none;color:#555;font-size:48px;padding:2px}
+.rateStars button.on{color:gold}
+.rateBtns{display:flex;gap:10px;margin-top:14px}
+.rateBtns button{flex:1}
+.notNow{background:#222;color:#fff;border:1px solid #555;padding:13px;border-radius:10px;font-weight:bold}
+.bigRate{font-size:54px;font-weight:bold}
+.stars{color:gold;font-size:24px;letter-spacing:2px}
+.barRow{display:flex;align-items:center;gap:8px;margin:6px 0;color:#ddd;text-align:left}
+.bar{flex:1;height:10px;background:#333;border-radius:10px;overflow:hidden}
+.bar i{display:block;height:100%;background:gold}
+.adminItem{text-align:left;background:#111;border:1px solid #554400;border-radius:12px;padding:12px;margin:10px 0}
+.adminItem b{color:#ffe27a}
+.shareRow{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.shareRow button{flex:1;min-width:105px;border:none;padding:11px;border-radius:9px;font-weight:bold;color:#fff}
+.wa{background:#25D366;color:#000!important}
+.fb{background:#1877F2}
+.ig{background:#C13584}
+.native{background:gold;color:#000!important}
+.copyBtn{background:#333}
 </style>
 </head>
 <body>
-<header>
-<img src="https://api.dicebear.com/7.x/bottts-neutral/svg?seed=TrailersVerseHub">
-<b>TrailersVerseHub</b>
-</header>
+<header><div class="logo" id="adminLogo">TVH</div><b>TrailersVerseHub</b><span>Movies • Anime • Series</span></header>
 <div class="hero" id="hero">
 <h1>Latest Trailers</h1>
-<p>Official movie and anime trailers, free and legal.</p>
+<p>Official movie, anime and series trailers, free and legal.</p>
 <div>Next big premiere countdown</div>
 <div id="timer">Loading...</div>
+<button class="goldBtn" onclick="play('Way9Dexny3w')">▶ Watch Featured Trailer</button>
 </div>
-<section>
-<input id="search" placeholder="Search trailers..." onkeyup="searchMovie()">
+<section id="trailers">
+<input id="search" placeholder="Search trailers..." onkeyup="render()">
+<button class="small" onclick="document.getElementById('search').value='';render()">Clear Search</button>
+<select id="sortBox" onchange="render()">
+<option value="new">Sort: Featured</option>
+<option value="az">Sort: A to Z</option>
+<option value="za">Sort: Z to A</option>
+<option value="score">Sort: Top Rated</option>
+</select>
 <div class="filters">
-<button onclick="filterType('all')">All</button>
-<button onclick="filterType('movie')">Movies</button>
-<button onclick="filterType('anime')">Anime</button>
+<button class="active" onclick="setType('all',this)">All</button>
+<button onclick="setType('movie',this)">Movies</button>
+<button onclick="setType('anime',this)">Anime</button>
+<button onclick="setType('series',this)">Series</button>
+<button onclick="setType('fav',this)">❤️ Favorites</button>
 </div>
-<h2 style="color:gold">🔥 Trending Trailers</h2>
+<h2>🔥 Trending Trailers</h2>
+<p id="count"></p>
 <div class="grid" id="grid"></div>
+<h2>🎬 Coming Soon</h2>
+<div class="soon">
+<div><b>Avengers: Doomsday</b><p>Coming soon</p></div>
+<div><b>Spider-Man: Brand New Day</b><p>Coming soon</p></div>
+<div><b>Demon Slayer: Infinity Castle</b><p>Coming soon</p></div>
+<div><b>Stranger Things Final Season</b><p>Coming soon</p></div>
+</div>
+<h2>👑 Created by Lushomo Hamasiki</h2>
+<div class="box"><p>Founder and Creator of TrailersVerseHub, Lusaka, Zambia 🇿🇲</p><p>TrailersVerseHub helps movie and anime fans discover official trailers in one gold and black place. We do not host movies, we only show official YouTube trailers.</p><button class="goldBtn" onclick="openRate()">⭐ Rate Us</button></div>
+<h2>✉️ Request a Trailer</h2>
+<div class="box">
+<input id="reqName" placeholder="Trailer name you want">
+<textarea id="reqMsg" placeholder="Your message"></textarea>
+<button class="goldBtn" onclick="requestTrailer()">Send Request</button>
+<p id="reqDone"></p>
+</div>
 </section>
-<footer>TrailersVerseHub © 2026</footer>
+<footer>
+<div class="logo" style="margin:auto">TVH</div>
+<p style="color:gold;font-weight:bold">TrailersVerseHub</p>
+<p><a href="#trailers">Trailers</a> • <a href="#" onclick="openRate();return false">Rate Us</a> • <a href="#" onclick="shareSite();return false">Share Site</a></p>
+<p>All trailers belong to their owners on YouTube.</p>
+<p>© 2026 TrailersVerseHub • Created by Lushomo Hamasiki</p>
+</footer>
+<button id="topBtn" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+<div class="modal" id="modal" onclick="if(event.target===this)closeVideo()">
+<button class="close" onclick="closeVideo()">Close ✕</button>
+<iframe id="player" title="Trailer player" allowfullscreen allow="autoplay; encrypted-media"></iframe>
+</div>
+<div class="ratePopup" id="ratePopup" onclick="if(event.target===this)closeRate()">
+<div class="rateSheet">
+<div id="rateForm">
+<div class="logo">TVH</div>
+<h2>Enjoying TrailersVerseHub?</h2>
+<p style="color:#ccc">Tap a star to rate us, like Play Store</p>
+<div class="rateStars" id="rateStars"></div>
+<textarea id="reviewText" placeholder="Write a review (optional)"></textarea>
+<div class="rateBtns">
+<button class="notNow" onclick="closeRate()">Not now</button>
+<button class="goldBtn" id="submitRate" disabled onclick="submitRating()">Submit</button>
+</div>
+</div>
+<div id="rateThanks" style="display:none">
+<div class="bigRate" id="avgRate">0.0</div>
+<div class="stars" id="avgStars">☆☆☆☆☆</div>
+<p id="totalRate">0 ratings</p>
+<div id="bars"></div>
+<h2>Thanks for rating ⭐</h2>
+<button class="goldBtn" style="width:100%" onclick="closeRate()">Done</button>
+</div>
+</div>
+</div>
+<div class="adminPopup" id="adminPopup" onclick="if(event.target===this)closeAdmin()">
+<div class="adminSheet">
+<h2>👑 Admin Share</h2>
+<p style="color:#ccc">Only you. Pick a trailer and post it. No YouTube link, only TrailersVerseHub at the end.</p>
+<div id="adminList"></div>
+<button class="notNow" style="width:100%" onclick="closeAdmin()">Close</button>
+</div>
+</div>
 <script>
-const bgs=["https://picsum.photos/seed/movie1/1000/700","https://picsum.photos/seed/anime1/1000/700","https://picsum.photos/seed/movie2/1000/700","https://picsum.photos/seed/movie3/1000/700"];
-let i=0;
-function bg(){document.getElementById("hero").style.backgroundImage=`linear-gradient(rgba(0,0,0,.55),rgba(0,0,0,.75)),url(${bgs[i]})`;i=(i+1)%bgs.length}
-bg();setInterval(bg,4000);
+const $=id=>document.getElementById(id);
+const ADMIN_PIN="2026";
+const SITE="https://trailersversehub.netlify.app";
+function safeJSON(key,fallback){try{const v=localStorage.getItem(key);return v?JSON.parse(v):fallback}catch(e){return fallback}}
+const bgs=["https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?auto=format&fit=crop&w=800&q=60","https://images.unsplash.com/photo-1478720568477-152d9b164e26?auto=format&fit=crop&w=800&q=60","https://images.unsplash.com/photo-1440404653325-ab127d49abc1?auto=format&fit=crop&w=800&q=60","https://images.unsplash.com/photo-1485846234645-a62644f84728?auto=format&fit=crop&w=800&q=60"];
+let bgIndex=0;
+function setBg(){$("hero").style.backgroundImage=`linear-gradient(rgba(0,0,0,.55),rgba(0,0,0,.82)),url(${bgs[bgIndex]})`;bgIndex=(bgIndex+1)%bgs.length}
+setBg();setTimeout(()=>{bgs.forEach(src=>{const img=new Image();img.src=src});setInterval(setBg,5000)},2500);
 const target=new Date("2027-01-01T00:00:00");
-setInterval(()=>{
-let d=target-new Date();
-let days=Math.floor(d/86400000),h=Math.floor(d/3600000)%24,m=Math.floor(d/60000)%60,s=Math.floor(d/1000)%60;
-document.getElementById("timer").textContent=`${days}d ${h}h ${m}m ${s}s`;
-},1000);
+function tick(){let d=Math.max(0,target-new Date());$("timer").textContent=`${Math.floor(d/86400000)}d ${Math.floor(d/3600000)%24}h ${Math.floor(d/60000)%60}m ${Math.floor(d/1000)%60}s`}
+tick();setInterval(tick,1000);
 const trailers=[
-{title:"Dune Part Two",type:"movie",id:"Way9Dexny3w"},
-{title:"Deadpool and Wolverine",type:"movie",id:"73_1biulkYk"},
-{title:"Inside Out 2",type:"movie",id:"LEjhY15eCx0"},
-{title:"Kung Fu Panda 4",type:"movie",id:"_inKs4eeHiI"},
-{title:"Demon Slayer",type:"anime",id:"VQGCKyvzIM4"},
-{title:"One Piece",type:"anime",id:"Ades3pQbeh8"}
+{title:"Dune Part Two",type:"movie",year:"2024",genre:"Sci-Fi • Adventure",score:"8.5",desc:"Paul Atreides joins the Fremen and faces a war for Arrakis.",id:"Way9Dexny3w"},
+{title:"Deadpool and Wolverine",type:"movie",year:"2024",genre:"Action • Comedy",score:"7.7",desc:"Deadpool teams up with Wolverine on a wild Marvel mission.",id:"73_1biulkYk"},
+{title:"Inside Out 2",type:"movie",year:"2024",genre:"Animation • Family",score:"7.6",desc:"Riley grows up and brand new emotions take over headquarters.",id:"LEjhY15eCx0"},
+{title:"Kung Fu Panda 4",type:"movie",year:"2024",genre:"Animation • Action",score:"6.3",desc:"Po must train a new Dragon Warrior while facing The Chameleon.",id:"_inKs4eeHiI"},
+{title:"Godzilla x Kong",type:"movie",year:"2024",genre:"Action • Sci-Fi",score:"6.5",desc:"Godzilla and Kong unite against a powerful new threat.",id:"qqrpMRDuPfc"},
+{title:"Kingdom of the Planet of the Apes",type:"movie",year:"2024",genre:"Sci-Fi • Adventure",score:"7.1",desc:"A young ape journeys beyond his clan and questions the past.",id:"XtFI7SNtVpY"},
+{title:"Demon Slayer",type:"anime",year:"Anime",genre:"Anime • Action",score:"8.6",desc:"Tanjiro fights demons to save his sister Nezuko.",id:"VQGCKyvzIM4"},
+{title:"One Piece",type:"anime",year:"Anime",genre:"Anime • Adventure",score:"9.0",desc:"Luffy and the Straw Hats sail for the legendary One Piece.",id:"Ades3pQbeh8"},
+{title:"Jujutsu Kaisen",type:"anime",year:"Anime",genre:"Anime • Action",score:"8.5",desc:"Yuji Itadori enters the dangerous world of curses and sorcerers.",id:"pkKu9hLT-t8"},
+{title:"Attack on Titan",type:"anime",year:"Anime",genre:"Anime • Drama",score:"9.1",desc:"Humanity fights for survival behind walls against the Titans.",id:"LHtdKWJdif4"},
+{title:"Squid Game",type:"series",year:"Series",genre:"Drama • Thriller",score:"8.0",desc:"Players risk everything in deadly childhood games for money.",id:"oqxAJKy0ii4"},
+{title:"Wednesday",type:"series",year:"Series",genre:"Comedy • Mystery",score:"8.5",desc:"Wednesday Addams investigates mysteries at Nevermore Academy.",id:"Di310WS8zLk"}
 ];
-let current="all";
-function show(list){
-document.getElementById("grid").innerHTML=list.map(t=>`<div class="card"><iframe src="https://www.youtube.com/embed/${t.id}" allowfullscreen></iframe><h3>${t.title}</h3></div>`).join("");
+let current="all",favs=safeJSON("tvhFavs",[]);
+if(!Array.isArray(favs))favs=[];
+function setType(type,btn){current=type;document.querySelectorAll(".filters button").forEach(b=>b.classList.remove("active"));btn.classList.add("active");render()}
+function toggleFav(id){favs=favs.includes(id)?favs.filter(x=>x!==id):[...favs,id];localStorage.setItem("tvhFavs",JSON.stringify(favs));render()}
+function play(id){$("modal").style.display="block";$("player").src=`https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0`}
+function closeVideo(){$("modal").style.display="none";$("player").removeAttribute("src")}
+document.addEventListener("keydown",e=>{if(e.key==="Escape"){closeVideo();closeRate();closeAdmin()}});
+function caption(t){return `🎬 ${t.title} - Official Trailer 🔥\n⭐ ${t.score} • ${t.genre}\n\nWatch it now on TrailersVerseHub\n\nMore on TrailersVerseHub 👇\n${SITE}/?trailer=${t.id}`}
+async function shareSite(){const data={title:"TrailersVerseHub",text:"Watch official trailers on TrailersVerseHub",url:SITE};try{if(navigator.share)await navigator.share(data);else{await navigator.clipboard.writeText(SITE);alert("Site link copied")}}catch(e){}}
+async function shareTrailer(id){const t=trailers.find(x=>x.id===id);if(!t)return;try{if(navigator.share)await navigator.share({title:t.title,text:caption(t)});else{await navigator.clipboard.writeText(caption(t));alert("Caption copied")}}catch(e){}}
+function adminShare(id,app){
+const t=trailers.find(x=>x.id===id);if(!t)return;
+const text=caption(t),url=`${SITE}/?trailer=${t.id}`;
+if(app==="whatsapp")window.open(`https://wa.me/?text=${encodeURIComponent(text)}`,"_blank");
+if(app==="facebook")window.open(`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(url)}&quote=${encodeURIComponent(text)}`,"_blank");
+if(app==="instagram"){navigator.clipboard.writeText(text).then(()=>{alert("Caption copied. Paste it on Instagram.");window.open("https://www.instagram.com/","_blank")})}
+if(app==="copy")navigator.clipboard.writeText(text).then(()=>alert("Caption copied"));
+if(app==="native")shareTrailer(t.id);
 }
-function filterType(type){current=type;show(type==="all"?trailers:trailers.filter(t=>t.type===type))}
-function searchMovie(){
-const q=document.getElementById("search").value.toLowerCase();
-show(trailers.filter(t=>(current==="all"||t.type===current)&&t.title.toLowerCase().includes(q)));
+let logoTaps=0,logoTimer;
+$("adminLogo").onclick=()=>{logoTaps++;clearTimeout(logoTimer);logoTimer=setTimeout(()=>logoTaps=0,1500);if(logoTaps>=5){logoTaps=0;if(prompt("Admin PIN")===ADMIN_PIN)openAdmin();else alert("Wrong PIN")}};
+function openAdmin(){
+$("adminList").innerHTML=trailers.map(t=>`<div class="adminItem"><b>${t.title}</b><div class="shareRow"><button class="wa" onclick="adminShare('${t.id}','whatsapp')">WhatsApp</button><button class="fb" onclick="adminShare('${t.id}','facebook')">Facebook</button><button class="ig" onclick="adminShare('${t.id}','instagram')">Instagram</button><button class="native" onclick="adminShare('${t.id}','native')">Share</button><button class="copyBtn" onclick="adminShare('${t.id}','copy')">Copy Caption</button></div></div>`).join("");
+$("adminPopup").style.display="flex";
 }
-show(trailers);
+function closeAdmin(){$("adminPopup").style.display="none"}
+function requestTrailer(){const name=$("reqName").value.trim();if(!name){$("reqDone").textContent="Write the trailer name first.";return}localStorage.setItem("tvhRequest",name+" - "+$("reqMsg").value);$("reqDone").textContent="✅ Request saved: "+name;$("reqName").value="";$("reqMsg").value=""}
+function render(){
+const q=$("search").value.toLowerCase();
+let list=trailers.filter(t=>(current==="all"||t.type===current||(current==="fav"&&favs.includes(t.id)))&&(t.title+" "+t.genre).toLowerCase().includes(q));
+if($("sortBox").value==="az")list=[...list].sort((a,b)=>a.title.localeCompare(b.title));
+if($("sortBox").value==="za")list=[...list].sort((a,b)=>b.title.localeCompare(a.title));
+if($("sortBox").value==="score")list=[...list].sort((a,b)=>Number(b.score)-Number(a.score));
+$("count").textContent=list.length+" trailer(s) found";
+$("grid").innerHTML=list.length?list.map(t=>`<article class="card"><div class="poster"><span class="badge">${t.type.toUpperCase()}</span><span class="score">⭐ ${t.score}</span><img loading="lazy" decoding="async" src="https://i.ytimg.com/vi/${t.id}/hqdefault.jpg" alt="${t.title} poster"></div><div class="cardBody"><h3>${t.title}</h3><p class="meta">📅 ${t.year} &nbsp;•&nbsp; 🎬 Official Trailer</p><p class="genre">${t.genre}</p><p class="desc">${t.desc}</p><button class="play" onclick="play('${t.id}')">▶ Watch Trailer</button><button class="small" onclick="toggleFav('${t.id}')">${favs.includes(t.id)?"❤️":"🤍"}</button><button class="small" onclick="shareTrailer('${t.id}')">Share</button></div></article>`).join(""):"<p>No trailers found. Try another search.</p>";
+}
+let oldCounts=safeJSON("tvhRatingCounts",null)||safeJSON("ratings",null)||safeJSON("siteRatings",null)||{};
+let ratingCounts={"1":0,"2":0,"3":0,"4":0,"5":0};
+[1,2,3,4,5].forEach(s=>ratingCounts[s]=Number(oldCounts[s])||0);
+let myRating=Number(localStorage.getItem("tvhMyRating")||localStorage.getItem("myRating")||0);
+if(myRating<1||myRating>5)myRating=0;
+let picked=myRating;
+function drawStars(){$("rateStars").innerHTML=[1,2,3,4,5].map(s=>`<button aria-label="${s} stars" class="${s<=picked?"on":""}" onclick="pickStar(${s})">★</button>`).join("");$("submitRate").disabled=!picked}
+function pickStar(s){picked=s;drawStars()}
+function openRate(){$("rateForm").style.display="block";$("rateThanks").style.display="none";picked=myRating;drawStars();$("ratePopup").style.display="flex"}
+function closeRate(){$("ratePopup").style.display="none"}
+function submitRating(){
+if(!picked)return;
+if(myRating)ratingCounts[myRating]=Math.max(0,ratingCounts[myRating]-1);
+myRating=picked;ratingCounts[myRating]++;
+localStorage.setItem("tvhRatingCounts",JSON.stringify(ratingCounts));
+localStorage.setItem("tvhMyRating",myRating);
+localStorage.setItem("tvhReview",$("reviewText").value);
+let total=[1,2,3,4,5].reduce((a,s)=>a+ratingCounts[s],0);
+let sum=[1,2,3,4,5].reduce((a,s)=>a+s*ratingCounts[s],0);
+let avg=total?sum/total:0;
+$("avgRate").textContent=avg.toFixed(1);
+$("avgStars").textContent="★★★★★".slice(0,Math.round(avg))+"☆☆☆☆☆".slice(0,5-Math.round(avg));
+$("totalRate").textContent=total+" rating"+(total===1?"":"s");
+$("bars").innerHTML=[5,4,3,2,1].map(s=>`<div class="barRow"><span>${s}</span><div class="bar"><i style="width:${total?ratingCounts[s]/total*100:0}%"></i></div><span>${ratingCounts[s]}</span></div>`).join("");
+$("rateForm").style.display="none";$("rateThanks").style.display="block";
+}
+render();
+const sharedId=new URLSearchParams(location.search).get("trailer");
+if(sharedId&&trailers.some(t=>t.id===sharedId))setTimeout(()=>play(sharedId),600);
+else if(!myRating)setTimeout(openRate,8000);
 </script>
 </body>
 </html>
