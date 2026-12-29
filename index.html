@@ -148,7 +148,7 @@ if(saved)signBtn.innerText='👤 '+saved;
 document.getElementById('shareBtn').onclick=()=>{
 let isMe=(localStorage.getItem('tvUser')||'').toLowerCase().trim()=='lushomo hamasiki';
 if(isMe){
-let text='Avengers: Doomsday\nhttps://www.youtube.com/watch?v=Wb8Tq_HD4E8\n\nMore videos in TrailerVerseHub';
+let text='▶ TAP TO WATCH TRAILER\nhttps://trailersversehub.netlify.app';
 if(navigator.share)navigator.share({title:'Avengers: Doomsday',text:text});else alert(text);
 }else{
 let text='Watch every trailer on TrailerVerseHub by Lushomo Hamasiki 🇿🇲';
