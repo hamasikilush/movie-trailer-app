@@ -197,7 +197,7 @@ vsShow();
 </div>
 <script>
 const $=id=>document.getElementById(id);
-const ADMIN_PIN="2026";
+const ADMIN_PIN="24680";
 const SITE="https://trailersversehub.netlify.app";
 function safeJSON(key,fallback){try{const v=localStorage.getItem(key);return v?JSON.parse(v):fallback}catch(e){return fallback}}
 const bgs=["https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?auto=format&fit=crop&w=800&q=60","https://images.unsplash.com/photo-1478720568477-152d9b164e26?auto=format&fit=crop&w=800&q=60","https://images.unsplash.com/photo-1440404653325-ab127d49abc1?auto=format&fit=crop&w=800&q=60","https://images.unsplash.com/photo-1485846234645-a62644f84728?auto=format&fit=crop&w=800&q=60"];
@@ -358,5 +358,22 @@ document.addEventListener('click',e=>{
     setTimeout(()=>{tvWatched=true;document.querySelectorAll('[class*="rating" i],[id*="rating" i],[class*="stars" i]').forEach(x=>x.classList.add('rating-unlocked'))},15000);
   }
 },true);
+</script><script>
+setInterval(()=>{
+document.querySelectorAll('iframe').forEach(f=>{
+let card=f.parentElement;
+if(card.querySelector('.shareBtn'))return;
+let title=(card.querySelector('h3,h2')||{}).innerText||'TrailersVerseHub Trailer';
+let b=document.createElement('button');
+b.className='shareBtn';b.innerText='📲 Share to WhatsApp / Facebook';
+b.style.cssText='width:100%;padding:12px;background:#25D366;color:#fff;border:0;font-weight:bold;cursor:pointer';
+b.onclick=async()=>{
+let data={title:title,text:'🎬 Watch: '+title+' on TrailersVerseHub',url:location.href};
+if(navigator.share){try{await navigator.share(data)}catch(e){}}
+else{window.open('https://wa.me/?text='+encodeURIComponent(data.text+' '+data.url))}
+};
+card.appendChild(b);
+});
+},1500);
 </script></body>
 </html>
