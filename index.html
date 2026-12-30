@@ -2,198 +2,196 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>TrailerVerseHub by Lushomo Hamasiki | Movie & Anime Trailers</title>
-<meta name="description" content="TrailerVerseHub created by Lushomo Hamasiki from Lusaka, Zambia. Watch latest official movie and anime trailers free.">
-<meta name="author" content="Lushomo Hamasiki">
-<meta property="og:site_name" content="TrailerVerseHub by Lushomo Hamasiki">
-<meta property="og:image" content="logo.jpg">
-<script type="application/ld+json">
-{"@context":"https://schema.org","@type":"WebSite","name":"TrailerVerseHub","alternateName":"TrailerVerseHub by Lushomo Hamasiki","creator":{"@type":"Person","name":"Lushomo Hamasiki","jobTitle":"Founder and Creator of TrailerVerseHub","homeLocation":{"@type":"Place","name":"Lusaka, Zambia"},"sameAs":["https://www.instagram.com/its_wrld456","https://www.facebook.com/61576626044145"]}}
-</script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TrailerVerseHub</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#0f0f0f;color:#fff;font-family:Arial}
-header{display:flex;align-items:center;gap:10px;padding:10px 14px;position:sticky;top:0;background:rgba(15,15,15,.92);z-index:9}
-.logo{width:44px;height:44px;border-radius:50%;overflow:hidden;flex:none;cursor:pointer;background:#e50914;display:flex;align-items:center;justify-content:center;font-weight:bold;border:2px solid #e50914}
-.logo img{width:100%;height:100%;object-fit:cover}
-.brand{flex:1}.brand b{font-size:19px}.brand small{display:block;color:#aaa;font-size:11px}
-.sign{background:#272727;padding:9px 14px;border-radius:20px;cursor:pointer;white-space:nowrap}
-.hero{min-height:34vh;background-size:cover;background-position:center 20%;display:flex;flex-direction:column;justify-content:flex-end;padding:20px;transition:background-image 1s}
-.hero h1{font-size:30px;margin:0;text-shadow:2px 2px 12px #000}
-.hero p{text-shadow:2px 2px 10px #000;color:#eee;margin:8px 0}
-.hero button{width:170px;padding:12px;background:#e50914;color:#fff;border:0;border-radius:24px;font-size:16px}
-.timer{text-align:center;padding:14px;background:#161616;margin:14px;border-radius:14px}
-.timer div{color:#f5c518;font-size:20px;margin-top:6px}
-.search{margin:14px}.search input{width:100%;padding:12px;border-radius:24px;border:1px solid #333;background:#1a1a1a;color:#fff}
-.cats{display:flex;gap:8px;overflow:auto;padding:0 14px 12px}
-.cats button{background:#272727;color:#fff;border:0;padding:8px 14px;border-radius:18px;white-space:nowrap}
-.cats button.on{background:#fff;color:#000}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px;padding:0 14px}
-.card{cursor:pointer;background:#161616;border-radius:12px;overflow:hidden;padding-bottom:10px}
-.card img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}
-.card h3{font-size:15px;margin:9px 10px 3px}.card p{color:#aaa;font-size:12px;margin:0 10px}
-.creator{margin:28px 14px;background:linear-gradient(135deg,#1b1b2a,#12121a);border-radius:18px;padding:22px;text-align:center}
-.creator img{width:90px;height:90px;border-radius:50%;object-fit:cover;border:3px solid #e50914}
-.creator span{color:#f5c518;font-weight:bold}
-footer{text-align:center;color:#aaa;padding:10px 14px 42px}
-.share{background:#e50914;color:#fff;border:0;padding:12px 26px;border-radius:24px;font-size:16px;margin-bottom:14px}
-#loading{text-align:center;color:#aaa;padding:20px}
+*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:#0b0b10;color:#fff}
+header{position:sticky;top:0;z-index:20;background:#111118;padding:12px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.logo{font-size:24px;font-weight:900;color:#e50914;cursor:pointer}
+input,button{padding:11px;border-radius:9px;border:0;font-size:15px}
+input{flex:1;min-width:170px}button{background:#e50914;color:#fff;font-weight:bold;cursor:pointer}
+button.alt{background:#262633}.hero{padding:34px 16px;background:linear-gradient(135deg,#200505,#111118)}
+.hero h1{margin:0;font-size:38px}.hero p{color:#ccc}#count{color:#ffb3b3;font-weight:bold}
+.tabs,.genres{display:flex;gap:8px;overflow-x:auto;padding:12px}
+.tabs button,.genres button{background:#262633;white-space:nowrap}
+.tabs button.active,.genres button.active{background:#e50914}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px;padding:12px}
+.card{background:#17171f;border-radius:13px;overflow:hidden;cursor:pointer}
+.card img{width:100%;aspect-ratio:2/3;object-fit:cover;display:block;background:#222}
+.card div{padding:10px}.card h3{margin:0 0 6px;font-size:15px}.meta{color:#aaa;font-size:13px}
+.center{text-align:center;padding:20px}.empty{grid-column:1/-1;text-align:center;color:#aaa;padding:35px}
+#debug{position:fixed;left:10px;bottom:10px;z-index:50;background:#000d;color:#7CFC00;padding:8px 10px;border-radius:8px;font-size:12px}
+.modal{display:none;position:fixed;inset:0;z-index:40;background:#000d;align-items:center;justify-content:center;padding:14px}
+.box{background:#17171f;width:100%;max-width:780px;max-height:93vh;overflow:auto;border-radius:15px;padding:16px}
+.box iframe{width:100%;aspect-ratio:16/9;border:0;border-radius:10px;background:#000}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:13px}.stars{font-size:30px;color:#555;cursor:pointer}
+.stars span.on{color:gold}
 </style>
 </head>
 <body>
 <header>
-<div class="logo" onclick="location.reload()"><img src="logo.jpg" onerror="this.remove();this.parentNode.innerText='L'"></div>
-<div class="brand"><b>TrailerVerseHub</b><small>Every trailer. One universe.</small></div>
-<div class="sign" id="signBtn">Sign in</div>
+<div class="logo" onclick="goHome()">TrailerVerseHub</div>
+<input id="q" placeholder="Search movies...">
+<button onclick="doSearch()">Search</button>
+<button class="alt" id="userBtn" onclick="signIn()">Sign In</button>
 </header>
-<section class="hero" id="hero">
-<h1>Latest Trailers. Free & Legal.</h1>
-<p>Official movie and anime trailers, auto uploaded when new ones drop.</p>
-<button onclick="document.getElementById('trailers').scrollIntoView({behavior:'smooth'})">▶ Watch Now</button>
+<section class="hero">
+<h1>Movies and Trailers</h1>
+<p>Trending, popular, coming soon and top rated movies.</p>
+<p id="count"></p>
 </section>
-<div class="timer"><b>⏳ Avengers: Secret Wars Countdown</b><div id="timer"></div></div>
-<div class="search"><input id="q" placeholder="Search trailers"></div>
-<div class="cats" id="cats"></div>
-<div class="grid" id="grid"></div>
-<div id="loading">Loading more trailers...</div>
-<section class="creator">
-<img src="logo.jpg" onerror="this.style.display='none'">
-<h2>Created by Lushomo Hamasiki</h2>
-<span>Founder & Creator of TrailerVerseHub · Lusaka, Zambia 🇿🇲</span>
-<p>TrailerVerseHub was created by Lushomo Hamasiki to help movie and anime fans discover the newest official trailers in one place.</p>
-</section>
-<footer id="trailers">
-<button class="share" id="shareBtn">↗ Share</button><br>
-© 2026 TrailerVerseHub · Created by <b style="color:#fff">Lushomo Hamasiki</b> 🇿🇲
-</footer>
+<nav class="tabs" id="tabs">
+<button class="active" data-tab="trending">Trending</button>
+<button data-tab="popular">Popular</button>
+<button data-tab="upcoming">Coming Soon</button>
+<button data-tab="top">Top Rated</button>
+<button data-tab="watchlist">Watchlist</button>
+</nav>
+<nav class="genres" id="genres"></nav>
+<main class="grid" id="grid"></main>
+<div class="center"><button id="moreBtn" onclick="loadMovies()">Load More</button></div>
+<div id="debug">starting...</div>
+<div class="modal" id="modal" onclick="if(event.target===this)closeModal()">
+<div class="box">
+<button class="alt" onclick="closeModal()">Close</button>
+<h2 id="mTitle"></h2>
+<div id="player"></div>
+<p class="meta" id="mInfo"></p>
+<p id="mOverview"></p>
+<div class="stars" id="stars"></div>
+<div class="row">
+<button id="watchBtn"></button>
+<button class="alt" onclick="shareMovie()">Share</button>
+<button class="alt" id="ytBtn">Search Trailer on YouTube</button>
+</div>
+</div>
+</div>
 <script>
-let cat="All";
-let trailers=[
-["Avengers: Doomsday | Official Trailer","Action","Wb8Tq_HD4E8"],
-["Dune: Part Two | Official Trailer","Sci-Fi","Way9Dexny3w"],
-["Deadpool & Wolverine | Official Trailer","Action","73_1biulkYk"],
-["Demon Slayer | Official Trailer","Anime","VQGCKyvzIM4"],
-["One Piece | Official Trailer","Anime","Ades3pQbeh8"]
-];
-let categories=["All","Action","Anime","Comedy","Drama","Horror","Sci-Fi"];
-let cats=document.getElementById('cats');
-categories.forEach(c=>{
-let b=document.createElement('button');b.innerText=c;
-if(c=="All")b.className="on";
-b.onclick=()=>{cat=c;document.querySelectorAll('.cats button').forEach(x=>x.classList.remove('on'));b.classList.add('on');show();};
-cats.appendChild(b);
-});
-function show(){
-let q=document.getElementById('q').value;
-let list=trailers.filter(t=>(cat=="All"||t[1]==cat)&&t[0].toLowerCase().includes(q.toLowerCase()));
-document.getElementById('grid').innerHTML=list.map(t=>`<div class="card" onclick="window.open('https://www.youtube.com/watch?v=${t[2]}','_blank')"><img src="https://i.ytimg.com/vi/${t[2]}/hqdefault.jpg"><h3>${t[0]}</h3><p>${t[1]} Trailer · Official YouTube</p><button onclick="event.stopPropagation();shareTrailer('${t[0].replace(/'/g,'')}','${t[2]}')" style="margin:10px;background:#e50914;color:#fff;border:0;padding:9px 18px;border-radius:18px">↗ Share</button></div>`).join('');
+const API_KEY="be0b0dfec6d7c93adef1d4f076ebd681".trim().replace(/\s/g,"").replace(/o/g,"0");
+const BASE="https://api.themoviedb.org/3/";
+const IMG="https://image.tmdb.org/t/p/w500";
+let tab="trending",page=1,loading=false,ended=false,genre="",query="",current=null;
+let watchlist=[],ratings={};
+try{watchlist=JSON.parse(localStorage.getItem("watchlist")||"[]")}catch(e){localStorage.removeItem("watchlist")}
+try{ratings=JSON.parse(localStorage.getItem("ratings")||"{}")}catch(e){localStorage.removeItem("ratings")}
+let user=localStorage.getItem("user")||"";
+const grid=document.getElementById("grid"),debugBox=document.getElementById("debug"),moreBtn=document.getElementById("moreBtn");
+function log(t){debugBox.textContent=t;debugBox.style.display="block";if(t==="fetch:200")setTimeout(()=>debugBox.style.display="none",2500)}
+async function fetchRetry(url){
+ for(let i=0;i<3;i++){
+  try{const r=await fetch(url);log("fetch:"+r.status);if(r.ok||r.status===401)return r}catch(e){log("fetch error, retrying")}
+  await new Promise(s=>setTimeout(s,700));
+ }
+ throw new Error("Network failed");
 }
-function shareTrailer(title,vid){
-let isMe=(localStorage.getItem('tvUser')||'').toLowerCase().trim()=='lushomo hamasiki';
-let text=isMe?title+'\nhttps://www.youtube.com/watch?v='+vid+'\n\nMore videos in TrailerVerseHub':title+'\nWatch on TrailerVerseHub by Lushomo Hamasiki 🇿🇲\n'+location.href;
-if(navigator.share)navigator.share({title:title,text:text});else alert(text);
-  }
-
-document.getElementById('q').oninput=show;show();
-let heroIndex=0; 
-function changeHero(){
-if(!trailers.length)return;
-let t=trailers[heroIndex%trailers.length];heroIndex++;
-document.getElementById('hero').style.backgroundImage=
-`linear-gradient(rgba(0,0,0,0),rgba(0,0,0,.65)),url(https://i.ytimg.com/vi/${t[2]}/maxresdefault.jpg)`;
+async function api(path,extra=""){
+ const r=await fetchRetry(BASE+path+"?api_key="+API_KEY+extra);
+ if(!r.ok)throw new Error("TMDB error "+r.status);
+ return r.json();
 }
-changeHero();setInterval(changeHero,4000);
-let target=new Date("2027-12-17T00:00:00");
-setInterval(()=>{
-let d=target-new Date();
-let days=Math.floor(d/86400000),h=Math.floor(d/3600000)%24,m=Math.floor(d/60000)%60,s=Math.floor(d/1000)%60;
-document.getElementById('timer').innerText=days+"d "+h+"h "+m+"m "+s+"s";
-},1000);
-let channels=[
-"UCvC4D8onUfXzvjTOM-dBfEA","UCWOA1ZGywLbqmigxE4Qlvuw",
-"UCjmJDM5pRKbUlVIzDYYWb6g","UCz97F7dMxBNOfGYu3rx8aCw",
-"UC_IlIlxh7vRqOfN03u3rZ2w","UCuPivVjnfNo4mb3Oog_frZg",
-"UC2-BeLxzUBSs0uSrmzWhJuQ","UCz5vTaEhvh7dOHEyd1efcaQ"
-];
-let channelIndex=0,loadingMore=false;
-function loadMore(){
-if(loadingMore)return;
-if(channelIndex>=channels.length){document.getElementById('loading').innerText="";return;}
-loadingMore=true;
-let id=channels[channelIndex++];
-fetch("https://api.rss2json.com/v1/api.json?rss_url="+encodeURIComponent("https://www.youtube.com/feeds/videos.xml?channel_id="+id))
-.then(r=>r.json()).then(d=>{
-if(d.items)d.items.forEach(v=>{
-let vid=(v.link.match(/v=([^&]+)/)||[])[1];
-if(vid&&!trailers.some(t=>t[2]==vid||t[0].toLowerCase()==v.title.toLowerCase())){
-let c=/anime|episode|season/i.test(v.title)?"Anime":"Action";
-trailers.push([v.title,c,vid]);
+function esc(s){return String(s||"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function makeCard(m){
+ const d=document.createElement("article");d.className="card";
+ const poster=m.poster_path?IMG+m.poster_path:"https://placehold.co/500x750?text=No+Poster";
+ d.innerHTML='<img loading="lazy" src="'+poster+'" onerror="this.src=\'https://placehold.co/500x750?text=No+Poster\'"><div><h3>'+esc(m.title||m.name)+'</h3><p class="meta">'+esc((m.release_date||"").slice(0,4))+' | ⭐ '+Number(m.vote_average||0).toFixed(1)+'</p></div>';
+ d.onclick=()=>openMovie(m);return d;
 }
-});
-show();loadingMore=false;
-if(document.body.offsetHeight<window.innerHeight+900)loadMore();
-}).catch(()=>{loadingMore=false;});
+function reset(){page=1;ended=false;grid.innerHTML="";moreBtn.style.display="inline-block";loadMovies()}
+async function loadMovies(){
+ if(loading||ended)return;
+ if(tab==="watchlist"&&!query){
+  grid.innerHTML=watchlist.length?"":'<div class="empty">Watchlist is empty</div>';
+  watchlist.forEach(m=>grid.appendChild(makeCard(m)));
+  moreBtn.style.display="none";ended=true;return;
+ }
+ loading=true;moreBtn.textContent="Loading...";
+ try{
+  let data;
+  if(query)data=await api("search/movie","&query="+encodeURIComponent(query)+"&page="+page);
+  else if(genre)data=await api("discover/movie","&with_genres="+genre+"&sort_by=popularity.desc&page="+page);
+  else if(tab==="trending")data=await api("trending/movie/week","&page="+page);
+  else if(tab==="popular")data=await api("movie/popular","&page="+page);
+  else if(tab==="upcoming")data=await api("movie/upcoming","&page="+page);
+  else data=await api("movie/top_rated","&page="+page);
+  let list=data.results||[];
+  if(tab==="upcoming"&&!query&&!genre)list=list.filter(m=>m.release_date&&new Date(m.release_date)>new Date());
+  if(tab==="top"&&!query&&!genre)list=list.filter(m=>m.vote_count>=1000);
+  list.forEach(m=>grid.appendChild(makeCard(m)));
+  if(page>=data.total_pages){ended=true;moreBtn.style.display="none"}else page++;
+ }catch(e){log(e.message);grid.innerHTML='<div class="empty">'+esc(e.message)+'</div>'}
+ loading=false;moreBtn.textContent="Load More";
 }
-loadMore();
-window.onscroll=()=>{
-if(window.innerHeight+window.scrollY>=document.body.offsetHeight-700)loadMore();
-};
-let signBtn=document.getElementById('signBtn');
-signBtn.onclick=()=>{
-let name=prompt('Sign in to TrailerVerseHub\nYour name:');
-if(name){localStorage.setItem('tvUser',name.trim());signBtn.innerText='👤 '+name.trim();}
-};
-let saved=localStorage.getItem('tvUser');
-if(saved)signBtn.innerText='👤 '+saved;
-document.getElementById('shareBtn').onclick=()=>{
-let isMe=(localStorage.getItem('tvUser')||'').toLowerCase().trim()=='lushomo hamasiki';
-if(isMe){
-let text='▶ TAP TO WATCH TRAILER\nhttps://trailersversehub.netlify.app';
-if(navigator.share)navigator.share({title:'Avengers: Doomsday',text:text});else alert(text);
-}else{
-let text='Watch every trailer on TrailerVerseHub by Lushomo Hamasiki 🇿🇲';
-if(navigator.share)navigator.share({title:'TrailerVerseHub',text:text,url:location.href});
-else alert(text+'\n'+location.href);
-}
-};
-</script><script>
-let v=new URLSearchParams(location.search).get('v');
-if(v){
-let d=document.createElement('div');
-d.style='position:fixed;inset:0;background:#000;z-index:9999;display:flex;align-items:center';
-d.innerHTML='<iframe width="100%" height="60%" src="https://www.youtube.com/embed/'+v+'?autoplay=1&rel=0" allow="autoplay;fullscreen" allowfullscreen frameborder="0"></iframe><button onclick="this.parentElement.remove()" style="position:absolute;top:15px;right:15px;font-size:22px">✕</button>';
-document.body.appendChild(d);
-}
-</script><script>
-let page = 1, loading = false;
-const API_KEY = "be0b0dfec6d7c93aef1d4f076dod681";
-const grid = document.getElementById("grid"); // your grid id
-
-async function loadMoreMovies() {
-  if (loading) return;
-  loading = true;
-  page++;
-  const res = await fetch(`https://api.themoviedb.org/3/movie/popular?api_key=${API_KEY}&page=${page}`);
-  const data = await res.json();
-
-  data.results.forEach(movie => {
-    if (!movie.poster_path) return;
-    const div = document.createElement("div");
-    div.className = "movie-card";
-    div.innerHTML = `<img src="https://image.tmdb.org/t/p/w500${movie.poster_path}"><h3>${movie.title}</h3>`;
-    div.onclick = () => openTrailer(movie.id);
-    grid.appendChild(div);
+async function loadGenres(){
+ try{
+  const data=await api("genre/movie/list"),box=document.getElementById("genres");
+  box.innerHTML='<button class="active" data-id="">All</button>'+data.genres.map(g=>'<button data-id="'+g.id+'">'+esc(g.name)+'</button>').join("");
+  box.querySelectorAll("button").forEach(b=>b.onclick=()=>{
+   box.querySelectorAll("button").forEach(x=>x.classList.remove("active"));b.classList.add("active");
+   genre=b.dataset.id;query="";document.getElementById("q").value="";
+   if(tab==="watchlist")tab="trending";reset();
   });
-  loading = false;
+ }catch(e){log(e.message)}
 }
-
-window.addEventListener("scroll", () => {
-  if (window.innerHeight + window.scrollY >= document.body.offsetHeight - 500) {
-    loadMoreMovies();
-  }
+document.querySelectorAll("#tabs button").forEach(b=>b.onclick=()=>{
+ document.querySelectorAll("#tabs button").forEach(x=>x.classList.remove("active"));b.classList.add("active");
+ tab=b.dataset.tab;query="";genre="";document.getElementById("q").value="";
+ document.querySelectorAll("#genres button").forEach((x,i)=>x.classList.toggle("active",i===0));reset();
 });
-</script><script>
-(async()=>{let d=document.createElement('div');d.style='position:fixed;bottom:10px;left:10px;background:#000;color:#0f0;z-index:9999;padding:10px;font-size:14px';document.body.appendChild(d);let g=document.getElementById('grid');d.textContent='grid:'+!!g+' cards:'+(g?g.children.length:0);try{let r=await fetch('https://api.themoviedb.org/3/movie/popular?api_key='+API_KEY+'&page=2');d.textContent+=' fetch:'+r.status;let j=await r.json();d.textContent+=' results:'+(j.results?j.results.length:j.status_message)}catch(e){d.textContent+=' ERR:'+e.message}})();
+function doSearch(){query=document.getElementById("q").value.trim();genre="";if(tab==="watchlist")tab="trending";reset()}
+document.getElementById("q").addEventListener("keydown",e=>{if(e.key==="Enter")doSearch()});
+document.getElementById("q").addEventListener("input",e=>{if(!e.target.value.trim()&&query){query="";reset()}});
+function goHome(){tab="trending";query="";genre="";document.getElementById("q").value="";window.scrollTo({top:0,behavior:"smooth"});reset()}
+function updateUser(){document.getElementById("userBtn").textContent=user||"Sign In"}
+function signIn(){
+ if(user){if(confirm("Sign out?")){user="";localStorage.removeItem("user");updateUser()}return}
+ const name=prompt("Enter your name");if(name&&name.trim()){user=name.trim();localStorage.setItem("user",user);updateUser()}
+}
+async function openMovie(m){
+ current=m;document.getElementById("modal").style.display="flex";document.body.style.overflow="hidden";
+ document.getElementById("mTitle").textContent=m.title||m.name;
+ document.getElementById("mOverview").textContent=m.overview||"No description available.";
+ document.getElementById("mInfo").textContent=(m.release_date||"Unknown date")+" | ⭐ "+Number(m.vote_average||0).toFixed(1);
+ document.getElementById("player").textContent="Loading trailer...";
+ document.getElementById("ytBtn").onclick=()=>window.open("https://www.youtube.com/results?search_query="+encodeURIComponent((m.title||m.name)+" official trailer"),"_blank");
+ drawStars();drawWatch();
+ try{
+  const data=await api("movie/"+m.id+"/videos");
+  const v=(data.results||[]).find(x=>x.site==="YouTube"&&x.type==="Trailer")||(data.results||[]).find(x=>x.site==="YouTube");
+  document.getElementById("player").innerHTML=v?'<iframe allowfullscreen src="https://www.youtube.com/embed/'+encodeURIComponent(v.key)+'?autoplay=1"></iframe>':"No trailer found. Use the YouTube search button.";
+ }catch(e){document.getElementById("player").textContent="Trailer failed to load."}
+}
+function closeModal(){document.getElementById("modal").style.display="none";document.getElementById("player").innerHTML="";document.body.style.overflow=""}
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closeModal()});
+function drawWatch(){
+ const b=document.getElementById("watchBtn"),saved=watchlist.some(x=>x.id===current.id);
+ b.textContent=saved?"Remove from Watchlist":"Add to Watchlist";
+ b.onclick=()=>{
+  watchlist=saved?watchlist.filter(x=>x.id!==current.id):watchlist.concat(current);
+  localStorage.setItem("watchlist",JSON.stringify(watchlist));drawWatch();
+  if(tab==="watchlist")reset();
+ };
+}
+function drawStars(){
+ const box=document.getElementById("stars"),val=ratings[current.id]||0;box.innerHTML="";
+ for(let i=1;i<=5;i++){
+  const s=document.createElement("span");s.textContent="★";if(i<=val)s.className="on";
+  s.onclick=()=>{ratings[current.id]=i;localStorage.setItem("ratings",JSON.stringify(ratings));drawStars()};
+  box.appendChild(s);
+ }
+}
+async function shareMovie(){
+ const text=(current.title||current.name)+" - "+location.href;
+ if(navigator.share){try{await navigator.share({title:current.title,text:text,url:location.href})}catch(e){}}
+ else{await navigator.clipboard.writeText(text);alert("Copied. Paste it anywhere to share.")}
+}
+function countdown(){
+ const now=new Date(),target=new Date(now.getFullYear()+1,0,1),diff=target-now;
+ const d=Math.floor(diff/86400000),h=Math.floor(diff/3600000)%24,m=Math.floor(diff/60000)%60,s=Math.floor(diff/1000)%60;
+ document.getElementById("count").textContent="New Year countdown: "+d+"d "+h+"h "+m+"m "+s+"s";
+}
+setInterval(countdown,1000);countdown();
+window.addEventListener("scroll",()=>{if(innerHeight+scrollY>document.body.offsetHeight-700)loadMovies()});
+updateUser();loadGenres();reset();
 </script>
 </body>
 </html>
