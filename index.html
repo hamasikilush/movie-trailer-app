@@ -115,9 +115,8 @@ let cats=document.getElementById('cats');
 categories.forEach(c=>{let b=document.createElement('button');b.innerText=c;if(c=="All")b.className="on";b.onclick=()=>{cat=c;document.querySelectorAll('.cats button').forEach(x=>x.classList.remove('on'));b.classList.add('on');show();};cats.appendChild(b);});
 function esc(s){return String(s||"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 let searchTimer;
-document.getElementById('q').oninput=()=>{show();clearTimeout(searchTimer);searchTimer=setTimeout(()=>{query=document.getElementById('q').value.trim();genre="";if(tab=="watchlist")tab="trending";resetMovies()},500)};
-show();
-let heroIndex=0;
+document.getElementById('q').oninput=()=>{show();clearTimeout(searchTimer);searchTimer=setTimeout(()=>{query=document.getElementById('q').value.trim();genre="";if(tab=="watchlist")tab="trending";resetMovies()},500)}:
+function show(){}let heroIndex=0;
 function changeHero(){if(!trailers.length)return;let t=trailers[heroIndex%trailers.length];heroIndex++;document.getElementById('hero').style.backgroundImage=`linear-gradient(rgba(0,0,0,0),rgba(0,0,0,.65)),url(https://i.ytimg.com/vi/${t[2]}/maxresdefault.jpg)`;}
 changeHero();setInterval(changeHero,4000);
 let target=new Date("2027-12-17T00:00:00");
