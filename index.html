@@ -201,7 +201,7 @@ function drawStars(){const box=document.getElementById("stars"),val=ratings[curr
 async function shareMovie(){shareTrailer(current.title||current.name,"")}
 window.onscroll=()=>{
 if(window.innerHeight+window.scrollY>=document.body.offsetHeight-700){loadMore();loadMovies();}
-};
+}; 
 loadGenres();resetMovies();
 </script>
 </body>
