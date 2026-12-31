@@ -113,7 +113,7 @@ let trailers=[
 let categories=["All","Action","Anime","Comedy","Drama","Horror","Sci-Fi"];
 let cats=document.getElementById('cats');
 categories.forEach(c=>{let b=document.createElement('button');b.innerText=c;if(c=="All")b.className="on";b.onclick=()=>{cat=c;document.querySelectorAll('.cats button').forEach(x=>x.classList.remove('on'));b.classList.add('on');show();};cats.appendChild(b);});
-function esc(s){return String(s||"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&
+function esc(s){return String(s||"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 let searchTimer;
 document.getElementById('q').oninput=()=>{show();clearTimeout(searchTimer);searchTimer=setTimeout(()=>{query=document.getElementById('q').value.trim();genre="";if(tab=="watchlist")tab="trending";resetMovies()},500)};
 show();
